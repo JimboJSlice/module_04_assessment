@@ -1,16 +1,34 @@
 {% set title = "Edit Game" %} {% extends 'base.html' %} {% block content %}
 <form method="POST" class="card">
   <label for="title">Title</label>
-  <input type="text" name="title" id="title" required />
+  <input
+    type="text"
+    name="title"
+    id="title"
+    value="{{ game.title }}"
+    required
+  />
 
   <label for="description">Description</label>
-  <input type="text" name="description" id="description" required />
+  <input
+    type="text"
+    name="description"
+    id="description"
+    value="{{ game.description }}"
+    required
+  />
 
   <label for="genre">Genre</label>
-  <input type="text" name="genre" id="genre" required />
+  <input
+    type="text"
+    name="genre"
+    id="genre"
+    value="{{ game.genre }}"
+    required
+  />
 
   <label for="year">Release Year</label>
-  <input type="number" name="year" id="year" required />
+  <input type="number" name="year" id="year" value="{{ game.year }}" required />
 
   <button type="submit">Update Game</button>
 </form>
