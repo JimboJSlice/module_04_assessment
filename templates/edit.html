@@ -1,0 +1,19 @@
+{% set title = "Edit Game" %} {% extends 'base.html' %} {% block content %}
+<form method="POST" class="card">
+  <label for="title">Title</label>
+  <input type="text" name="title" id="title" required />
+
+  <label for="description">Description</label>
+  <input type="text" name="description" id="description" required />
+
+  <label for="genre">Genre</label>
+  <input type="text" name="genre" id="genre" required />
+
+  <label for="year">Release Year</label>
+  <input type="number" name="year" id="year" required />
+
+  <button type="submit">Update Game</button>
+</form>
+
+<a href="{{ url_for('home') }}">← Back to Home</a>
+{% endblock %}

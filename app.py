@@ -35,3 +35,25 @@ def add_game():
     db.session.commit()
 
     return redirect(url_for('home'))
+
+@app.route('/game/<int:game_id>', methods=['GET', 'POST'])
+def edit_game(game_id):
+    game = db.get_or_404(Game, game_id)
+
+    if request.method == 'GET':
+        return render_template('edit.html', game=game)
+
+    title=request.form['title'],
+    description=request.form['description'],
+    genre=request.form['genre'],
+    year=int(request.form['year'])
+
+    db.session.commit()
+    return redirect(url_for('home'))
+
+@app.route('/game/<int:game_id>/delete', methods=['POST'])
+def delete_game(game_id):
+    game = db.get_or_404(Game, game_id)
+    db.session.delete(game)
+    db.session.commit()
+    return redirect(url_for('home'))
