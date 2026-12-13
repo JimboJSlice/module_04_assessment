@@ -2,7 +2,9 @@ import os
 
 from flask import Flask, render_template, request, redirect, url_for
 
-from models import Game, db
+from models import Game, User, GameList, db
+
+from seed import seed_demo_user
 
 app = Flask(__name__)  # Debug mode is on when started with `flask run --debug`
 
@@ -17,7 +19,7 @@ db.init_app(app)  # Connect the SQLAlchemy db object with the Flask app
 
 with app.app_context():
     db.create_all()  # Create any missing tables for all the models
-
+    seed_demo_user()
 
 @app.route('/')
 def home():
@@ -60,3 +62,34 @@ def delete_game(game_id):
     db.session.delete(game)
     db.session.commit()
     return redirect(url_for('home'))
+
+@app.route('/vault')
+def vault():
+
+    entries = GameList.query.all()
+
+    return render_template('vault.html', entries=entries)
+
+
+@app.route('/game/<int:game_id>/add-to-vault', methods=['POST'])
+def add_to_vault(game_id):
+
+    game = db.get_or_404(Game, game_id)
+
+    demo_user = User.query.filter_by(email='demo@example.com').first()
+
+    existing_entry = GameList.query.filter_by(
+        game_id=game.id,
+        user_id=demo_user.id
+    ).first()
+
+    if not existing_entry:
+        db.session.add(GameList(
+            game_id=game.id,
+            user_id=demo_user.id,
+            status='Backlog'
+        ))
+
+        db.session.commit()
+
+    return redirect(url_for('vault'))

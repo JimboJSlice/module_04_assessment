@@ -1,0 +1,39 @@
+
+{% set title = "My Vault" %}
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section>
+    <h2>My Game Vault</h2>
+
+    <ul>
+        {% for entry in entries %}
+        <li class="card">
+
+            <strong>{{ entry.game.title }}</strong>
+
+            <div class="muted">
+                Genre: {{ entry.game.genre }}
+            </div>
+
+            <div>
+                Status: {{ entry.status }}
+            </div>
+
+            <div>
+                Rating: {{ entry.rating or 'Not rated' }}
+            </div>
+
+        </li>
+
+        {% else %}
+        <li class="muted">
+            Your vault is empty. Add some games!
+        </li>
+        {% endfor %}
+    </ul>
+
+</section>
+
+{% endblock %}

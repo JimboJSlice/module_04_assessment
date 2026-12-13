@@ -10,6 +10,8 @@ class Game(db.Model):
     description = db.mapped_column(db.String(200), nullable=False)
     genre = db.mapped_column(db.String(200), nullable=False)
 
+    vault_entry = db.relationship('GameList',back_populates='game')
+
     def __repr__(self):
         return f'<Game {self.title}>'
 
@@ -21,8 +23,11 @@ class User(db.Model):
     name = db.mapped_column(db.String(100), nullable=False)
     email = db.mapped_column(db.String(150), unique=True, nullable=False)
 
+    game_list = db.relationship('GameList', back_populates='user')
+
     def __repr__(self):
         return f'<User {self.name}>'
+
 
 
 
@@ -51,6 +56,8 @@ class GameList(db.Model):
     rating = db.mapped_column(db.Integer)
     review = db.mapped_column(db.Text)
 
+    user = db.relationship('User', back_populates='game_list')
+    game = db.relationship('Game', back_populates='vault_entry')
+
     def __repr__(self):
         return f'<GameList {self.game_id}>'
-
