@@ -1,0 +1,34 @@
+{% set title = "Library" %} {% extends 'base.html' %} {% block content %}
+<section>
+  <h2>All Games</h2>
+
+  <ul>
+    {% for game in games %}
+    <li class="card">
+      <strong>{{ game.title }}</strong>
+      <div class="muted">Genre: {{ game.genre }}</div>
+    </li>
+    {% else %}
+    <li class="muted">No games added yet.</li>
+    {% endfor %}
+  </ul>
+</section>
+<section>
+  <h2>Add a New Game</h2>
+  <form action="{{ url_for('add_game') }}" method="POST" class="card">
+    <label for="title">Title</label>
+    <input type="text" name="title" id="title" required />
+
+    <label for="description">Description</label>
+    <input type="text" name="description" id="description" required />
+
+    <label for="genre">Genre</label>
+    <input type="text" name="genre" id="genre" required />
+
+    <label for="year">Release Year</label>
+    <input type="number" name="year" id="year" required />
+
+    <button type="submit">Add Game</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,8 +1,37 @@
-from flask import Flask
+import os
 
-app = Flask(__name__)
+from flask import Flask, render_template, request, redirect, url_for
+
+from models import Game, db
+
+app = Flask(__name__)  # Debug mode is on when started with `flask run --debug`
+
+if app.debug:
+    # Locally, fall back to a SQLite file in the instance/ folder
+    app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get('DATABASE_URL', 'sqlite:///games.db')
+else:
+    # When deployed, the database must be set explicitly
+    app.config['SQLALCHEMY_DATABASE_URI'] = os.environ['DATABASE_URL']
+
+db.init_app(app)  # Connect the SQLAlchemy db object with the Flask app
+
+with app.app_context():
+    db.create_all()  # Create any missing tables for all the models
 
 
 @app.route('/')
 def home():
-    return 'Hello from Flask'
+    games = Game.query.all()
+    return render_template('index.html', games=games)
+
+@app.route('/game', methods=['POST'])
+def add_game():
+    db.session.add(Game(
+        title=request.form['title'],
+        description=request.form['description'],
+        genre=request.form['genre'],
+        year=int(request.form['year']),
+    ))
+    db.session.commit()
+
+    return redirect(url_for('home'))
