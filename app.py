@@ -2,9 +2,9 @@ import os
 
 from flask import Flask, render_template, request, redirect, url_for
 
-from models import Game, User, GameList, db
+from models import Game, User, GameList, Platform, GamePlatform, db
 
-from seed import seed_demo_user
+from seed import seed_demo_user, seed_platforms
 
 app = Flask(__name__)  # Debug mode is on when started with `flask run --debug`
 
@@ -20,20 +20,43 @@ db.init_app(app)  # Connect the SQLAlchemy db object with the Flask app
 with app.app_context():
     db.create_all()  # Create any missing tables for all the models
     seed_demo_user()
+    seed_platforms()
 
 @app.route('/')
 def home():
     games = Game.query.all()
-    return render_template('index.html', games=games)
+    platforms = Platform.query.all()
+
+    return render_template(
+        'index.html',
+        games=games,
+        platforms=platforms
+    )
 
 @app.route('/game', methods=['POST'])
 def add_game():
-    db.session.add(Game(
+
+    game = Game(
         title=request.form['title'],
         description=request.form['description'],
         genre=request.form['genre'],
-        year=int(request.form['year']),
-    ))
+        year=int(request.form['year'])
+    )
+
+    db.session.add(game)
+    db.session.flush()
+
+    platform_ids = request.form.getlist('platform_ids')
+
+    for platform_id in platform_ids:
+        platform = db.session.get(Platform, int(platform_id))
+
+        if platform:
+            db.session.add(GamePlatform(
+                game_id=game.id,
+                platform_id=platform.id
+            ))
+
     db.session.commit()
 
     return redirect(url_for('home'))
@@ -41,15 +64,33 @@ def add_game():
 
 @app.route('/game/<int:game_id>', methods=['GET', 'POST'])
 def edit_game(game_id):
+
     game = db.get_or_404(Game, game_id)
+    platforms = Platform.query.all()
 
     if request.method == 'GET':
-        return render_template('edit.html', game=game)
+        return render_template(
+            'edit.html',
+            game=game,
+            platforms=platforms
+        )
 
     game.title = request.form['title']
     game.description = request.form['description']
     game.genre = request.form['genre']
     game.year = int(request.form['year'])
+
+    game.game_platforms.clear()
+
+    platform_ids = request.form.getlist('platform_ids')
+
+    for platform_id in platform_ids:
+        platform = db.session.get(Platform, int(platform_id))
+
+        if platform:
+            game.game_platforms.append(
+                GamePlatform(platform=platform)
+            )
 
     db.session.commit()
 

@@ -26,6 +26,24 @@
     value="{{ game.genre }}"
     required
   />
+  <label>Platforms</label>
+
+  {% for platform in platforms %}
+  <div>
+    <input
+      type="checkbox"
+      name="platform_ids"
+      value="{{ platform.id }}"
+      id="platform_{{ platform.id }}"
+      {% for game_platform in game.game_platforms %}
+        {% if game_platform.platform_id == platform.id %}
+          checked
+        {% endif %}
+      {% endfor %}
+    />
+    <label for="platform_{{ platform.id }}"> {{ platform.name }} </label>
+  </div>
+  {% endfor %}
 
   <label for="year">Release Year</label>
   <input type="number" name="year" id="year" value="{{ game.year }}" required />

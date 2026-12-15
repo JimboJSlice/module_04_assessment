@@ -11,7 +11,7 @@ class Game(db.Model):
     genre = db.mapped_column(db.String(200), nullable=False)
 
     gamelist_entry = db.relationship('GameList',back_populates='game')
-    game_platforms = db.relationship('GamePlatform', back_populates='game')
+    game_platforms = db.relationship('GamePlatform', back_populates='game', cascade='all, delete-orphan')
 
     def __repr__(self):
         return f'<Game {self.title}>'

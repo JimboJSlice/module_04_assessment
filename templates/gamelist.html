@@ -1,38 +1,29 @@
-{% set title = "My Game List" %}
-{% extends 'base.html' %}
-
-{% block content %}
+{% set title = "My Game List" %} {% extends 'base.html' %} {% block content %}
 
 <section>
-    <h2>My Game List</h2>
+  <h2>My Game List</h2>
 
-    <ul>
-        {% for entry in entries %}
-        <li class="card">
+  <ul>
+    {% for entry in entries %}
+    <li class="card">
+      <strong>{{ entry.game.title }}</strong>
 
-            <strong>{{ entry.game.title }}</strong>
+      <div class="muted">Genre: {{ entry.game.genre }}</div>
+      <div class="muted">
+        Platforms: {% for game_platform in entry.game.game_platforms %} {{
+        game_platform.platform.name }}{% if not loop.last %}, {% endif %} {%
+        else %} Not specified {% endfor %}
+      </div>
 
-            <div class="muted">
-                Genre: {{ entry.game.genre }}
-            </div>
+      <div>Status: {{ entry.status }}</div>
 
-            <div>
-                Status: {{ entry.status }}
-            </div>
+      <div>Rating: {{ entry.rating or 'Not rated' }}</div>
+    </li>
 
-            <div>
-                Rating: {{ entry.rating or 'Not rated' }}
-            </div>
-
-        </li>
-
-        {% else %}
-        <li class="muted">
-            Your list is empty. Add some games!
-        </li>
-        {% endfor %}
-    </ul>
-
+    {% else %}
+    <li class="muted">Your list is empty. Add some games!</li>
+    {% endfor %}
+  </ul>
 </section>
 
 {% endblock %}

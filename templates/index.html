@@ -1,5 +1,4 @@
-{% set title = "Library" %} {% extends 'base.html' %}
-{% block content %}
+{% set title = "Library" %} {% extends 'base.html' %} {% block content %}
 <section>
   <h2>All Games</h2>
 
@@ -14,6 +13,11 @@
         <div class="row">
           <a href="{{ url_for('edit_game', game_id=game.id) }}">Edit</a>
         </div>
+      </div>
+      <div class="muted">
+        Platforms: {% for game_platform in game.game_platforms %} {{
+        game_platform.platform.name }}{% if not loop.last %}, {% endif %} {%
+        else %} Not specified {% endfor %}
       </div>
       <form
         action="{{ url_for('add_to_gamelist', game_id=game.id) }}"
@@ -47,7 +51,19 @@
 
     <label for="year">Release Year</label>
     <input type="number" name="year" id="year" required />
+    <label>Platforms</label>
 
+    {% for platform in platforms %}
+    <div>
+      <input
+        type="checkbox"
+        name="platform_ids"
+        value="{{ platform.id }}"
+        id="platform_{{ platform.id }}"
+      />
+      <label for="platform_{{ platform.id }}"> {{ platform.name }} </label>
+    </div>
+    {% endfor %}
     <button type="submit">Add Game</button>
   </form>
 </section>

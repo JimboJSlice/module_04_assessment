@@ -21,7 +21,7 @@ def seed_platforms():
         'PlayStation 4',
         'Xbox Series X/S',
         'Xbox One',
-        'Nintendo Switch 1'
+        'Nintendo Switch 1',
         'Nintendo Switch 2'
     ]
 
