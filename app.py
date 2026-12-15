@@ -63,16 +63,16 @@ def delete_game(game_id):
     db.session.commit()
     return redirect(url_for('home'))
 
-@app.route('/vault')
-def vault():
+@app.route('/gamelist')
+def gamelist():
 
     entries = GameList.query.all()
 
-    return render_template('vault.html', entries=entries)
+    return render_template('gamelist.html', entries=entries)
 
 
-@app.route('/game/<int:game_id>/add-to-vault', methods=['POST'])
-def add_to_vault(game_id):
+@app.route('/game/<int:game_id>/add-to-gamelist', methods=['POST'])
+def add_to_gamelist(game_id):
 
     game = db.get_or_404(Game, game_id)
 
@@ -92,4 +92,4 @@ def add_to_vault(game_id):
 
         db.session.commit()
 
-    return redirect(url_for('vault'))
+    return redirect(url_for('gamelist'))

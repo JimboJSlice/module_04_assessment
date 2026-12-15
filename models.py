@@ -10,7 +10,8 @@ class Game(db.Model):
     description = db.mapped_column(db.String(200), nullable=False)
     genre = db.mapped_column(db.String(200), nullable=False)
 
-    vault_entry = db.relationship('GameList',back_populates='game')
+    gamelist_entry = db.relationship('GameList',back_populates='game')
+    game_platforms = db.relationship('GamePlatform', back_populates='game')
 
     def __repr__(self):
         return f'<Game {self.title}>'
@@ -36,28 +37,38 @@ class GameList(db.Model):
 
     id = db.mapped_column(db.Integer, primary_key=True)
 
-    user_id = db.mapped_column(
-        db.Integer,
-        db.ForeignKey('users.id'),
-        nullable=False
-    )
+    user_id = db.mapped_column(db.Integer, db.ForeignKey('users.id'), nullable=False)
+    game_id = db.mapped_column(db.Integer, db.ForeignKey('games.id'), nullable=False)
 
-    game_id = db.mapped_column(
-        db.Integer,
-        db.ForeignKey('games.id'),
-        nullable=False
-    )
-
-    status = db.mapped_column(
-        db.String(50),
-        default='Backlog'
-    )
+    status = db.mapped_column(db.String(50), default='Backlog')
 
     rating = db.mapped_column(db.Integer)
     review = db.mapped_column(db.Text)
 
     user = db.relationship('User', back_populates='game_list')
-    game = db.relationship('Game', back_populates='vault_entry')
+    game = db.relationship('Game', back_populates='gamelist_entry')
 
     def __repr__(self):
         return f'<GameList {self.game_id}>'
+
+    
+class Platform(db.Model):
+    __tablename__ = 'platforms'
+
+    id = db.mapped_column(db.Integer, primary_key=True)
+    name = db.mapped_column(db.String(100), unique=True, nullable=False)
+
+    game_platforms = db.relationship('GamePlatform', back_populates='platform')
+
+    def __repr__(self):
+        return f'<Platform {self.name}>'
+
+
+class GamePlatform(db.Model):
+    __tablename__ = 'game_platforms'
+
+    game_id = db.mapped_column(db.Integer, db.ForeignKey('games.id'), primary_key=True)
+    platform_id = db.mapped_column(db.Integer, db.ForeignKey('platforms.id'), primary_key=True)
+
+    game = db.relationship('Game', back_populates='game_platforms')
+    platform = db.relationship('Platform', back_populates='game_platforms')

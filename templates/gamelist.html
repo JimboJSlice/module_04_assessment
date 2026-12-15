@@ -1,11 +1,10 @@
-
-{% set title = "My Vault" %}
+{% set title = "My Game List" %}
 {% extends 'base.html' %}
 
 {% block content %}
 
 <section>
-    <h2>My Game Vault</h2>
+    <h2>My Game List</h2>
 
     <ul>
         {% for entry in entries %}
@@ -29,7 +28,7 @@
 
         {% else %}
         <li class="muted">
-            Your vault is empty. Add some games!
+            Your list is empty. Add some games!
         </li>
         {% endfor %}
     </ul>
