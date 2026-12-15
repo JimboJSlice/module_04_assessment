@@ -36,10 +36,19 @@ form.card {
     justify-items: start;
 }
 
-input, textarea {
+select, textarea {
     font: inherit;
     width: 100%;
     box-sizing: border-box;
+    padding: 0.6rem;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button {
+    cursor: pointer;
 }
 
 .row {
@@ -63,3 +72,4 @@ input, textarea {
     text-decoration: underline;
     cursor: pointer;
 }
+

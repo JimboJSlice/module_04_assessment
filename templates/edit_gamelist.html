@@ -1,0 +1,48 @@
+
+{% set title = "Edit Game List Entry" %}
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section>
+    <h2>Edit Game List Entry</h2>
+
+    <h3>{{ entry.game.title }}</h3>
+
+    <form method="POST" class="card">
+
+        <label for="status">Status</label>
+        <select name="status" id="status">
+            <option value="Backlog" {% if entry.status == 'Backlog' %}selected{% endif %}>Backlog</option>
+            <option value="Playing" {% if entry.status == 'Playing' %}selected{% endif %}>Playing</option>
+            <option value="Completed" {% if entry.status == 'Completed' %}selected{% endif %}>Completed</option>
+            <option value="On Hold" {% if entry.status == 'On Hold' %}selected{% endif %}>On Hold</option>
+            <option value="Dropped" {% if entry.status == 'Dropped' %}selected{% endif %}>Dropped</option>
+        </select>
+
+        <label for="rating">Rating (1–10)</label>
+        <input
+            type="number"
+            name="rating"
+            id="rating"
+            min="1"
+            max="10"
+            value="{{ entry.rating or '' }}"
+        />
+
+        <label for="review">Your Review</label>
+        <textarea
+            name="review"
+            id="review"
+            rows="6"
+            placeholder="Write your thoughts about this game..."
+        >{{ entry.review or '' }}</textarea>
+
+        <button type="submit">Save Changes</button>
+
+    </form>
+
+    <a href="{{ url_for('gamelist') }}">← Back to Game List</a>
+</section>
+
+{% endblock %}

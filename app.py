@@ -22,6 +22,8 @@ with app.app_context():
     seed_demo_user()
     seed_platforms()
 
+genres = ['Action', 'Adventure', 'RPG', 'Strategy', 'Simulation', 'Sports', 'Racing', 'Fighting', 'Puzzle', 'Platformer', 'Shooter', 'Horror', 'Survival', 'Other']
+
 @app.route('/')
 def home():
     games = Game.query.all()
@@ -30,7 +32,8 @@ def home():
     return render_template(
         'index.html',
         games=games,
-        platforms=platforms
+        platforms=platforms,
+        genres=genres,
     )
 
 @app.route('/game', methods=['POST'])
@@ -72,7 +75,8 @@ def edit_game(game_id):
         return render_template(
             'edit.html',
             game=game,
-            platforms=platforms
+            platforms=platforms,
+            genres=genres,
         )
 
     game.title = request.form['title']
@@ -132,5 +136,34 @@ def add_to_gamelist(game_id):
         ))
 
         db.session.commit()
+
+    return redirect(url_for('gamelist'))
+
+@app.route('/gamelist/<int:entry_id>', methods=['GET', 'POST'])
+def edit_gamelist(entry_id):
+
+    entry = db.get_or_404(GameList, entry_id)
+
+    if request.method == 'GET':
+        return render_template('edit_gamelist.html', entry=entry)
+
+    entry.status = request.form['status']
+
+    rating = request.form['rating']
+    entry.rating = int(rating) if rating else None
+
+    entry.review = request.form['review']
+
+    db.session.commit()
+
+    return redirect(url_for('gamelist'))
+
+@app.route('/gamelist/<int:entry_id>/delete', methods=['POST'])
+def delete_gamelist(entry_id):
+
+    entry = db.get_or_404(GameList, entry_id)
+
+    db.session.delete(entry)
+    db.session.commit()
 
     return redirect(url_for('gamelist'))

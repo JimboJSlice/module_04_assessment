@@ -19,13 +19,20 @@
   />
 
   <label for="genre">Genre</label>
-  <input
-    type="text"
-    name="genre"
-    id="genre"
-    value="{{ game.genre }}"
-    required
-  />
+
+  <select name="genre" id="genre" required>
+    <option value="">Select a genre</option>
+
+    {% for genre in genres %}
+    <option
+      value="{{ genre }}"
+      {% if game.genre==genre %}selected
+      {% endif %}
+    >
+      {{ genre }}
+    </option>
+    {% endfor %}
+  </select>
   <label>Platforms</label>
 
   {% for platform in platforms %}
@@ -36,9 +43,9 @@
       value="{{ platform.id }}"
       id="platform_{{ platform.id }}"
       {% for game_platform in game.game_platforms %}
-        {% if game_platform.platform_id == platform.id %}
-          checked
-        {% endif %}
+      {% if game_platform.platform_id==platform.id %}
+      checked
+      {% endif %}
       {% endfor %}
     />
     <label for="platform_{{ platform.id }}"> {{ platform.name }} </label>

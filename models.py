@@ -63,7 +63,7 @@ class Platform(db.Model):
     def __repr__(self):
         return f'<Platform {self.name}>'
 
-
+# This is for the many games to many platforms relationship
 class GamePlatform(db.Model):
     __tablename__ = 'game_platforms'
 

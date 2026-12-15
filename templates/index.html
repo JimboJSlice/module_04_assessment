@@ -47,7 +47,14 @@
     <input type="text" name="description" id="description" required />
 
     <label for="genre">Genre</label>
-    <input type="text" name="genre" id="genre" required />
+
+    <select name="genre" id="genre" required>
+      <option value="">Select a genre</option>
+
+      {% for genre in genres %}
+      <option value="{{ genre }}">{{ genre }}</option>
+      {% endfor %}
+    </select>
 
     <label for="year">Release Year</label>
     <input type="number" name="year" id="year" required />
