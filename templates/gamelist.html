@@ -6,7 +6,15 @@
   <ul>
     {% for entry in entries %}
     <li class="card">
-      <strong>{{ entry.game.title }}</strong>
+      {% if entry.game.image_url %}
+    <img
+        src="{{ entry.game.image_url }}"
+        alt="{{ entry.game.title }} cover"
+        class="game-image"
+    />
+{% endif %}
+
+<strong>{{ entry.game.title }}</strong>
 
       <div class="muted">Genre: {{ entry.game.genre }}</div>
 
