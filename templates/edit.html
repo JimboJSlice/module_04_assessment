@@ -18,6 +18,15 @@
     required
   />
 
+  <label for="image_url">Image URL</label>
+<input
+    type="url"
+    name="image_url"
+    id="image_url"
+    value="{{ game.image_url or '' }}"
+    placeholder="https://example.com/game-image.jpg"
+/>
+
   <label for="genre">Genre</label>
 
   <select name="genre" id="genre" required>

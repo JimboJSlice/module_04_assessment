@@ -43,7 +43,8 @@ def add_game():
         title=request.form['title'],
         description=request.form['description'],
         genre=request.form['genre'],
-        year=int(request.form['year'])
+        year=int(request.form['year']),
+        image_url=request.form.get('image_url') or None
     )
 
     db.session.add(game)
@@ -83,6 +84,7 @@ def edit_game(game_id):
     game.description = request.form['description']
     game.genre = request.form['genre']
     game.year = int(request.form['year'])
+    game.image_url = request.form.get('image_url') or None
 
     game.game_platforms.clear()
 
@@ -167,3 +169,4 @@ def delete_gamelist(entry_id):
     db.session.commit()
 
     return redirect(url_for('gamelist'))
+

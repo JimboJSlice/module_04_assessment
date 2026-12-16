@@ -9,6 +9,7 @@ class Game(db.Model):
     year = db.mapped_column(db.Integer, nullable=False)
     description = db.mapped_column(db.String(200), nullable=False)
     genre = db.mapped_column(db.String(200), nullable=False)
+    image_url = db.mapped_column(db.String(500))
 
     gamelist_entry = db.relationship('GameList',back_populates='game')
     game_platforms = db.relationship('GamePlatform', back_populates='game', cascade='all, delete-orphan')
