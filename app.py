@@ -4,7 +4,7 @@ from flask import Flask, render_template, request, redirect, url_for, flash
 
 from models import Game, User, GameList, Platform, GamePlatform, db
 
-from seed import seed_demo_user, seed_platforms
+from seed import seed_demo_user, seed_platforms, seed_games, seed_gamelist
 
 app = Flask(__name__)  # Debug mode is on when started with `flask run --debug`
 app.secret_key = 'SECRET'
@@ -28,6 +28,8 @@ with app.app_context():
     db.create_all()  # Create any missing tables for all the models
     seed_demo_user()
     seed_platforms()
+    seed_games()
+    seed_gamelist()
 
 genres = ['Action', 'Adventure', 'RPG', 'Strategy', 'Simulation', 'Sports', 'Racing', 'Fighting', 'Puzzle', 'Platformer', 'Shooter', 'Horror', 'Survival', 'Other']
 
