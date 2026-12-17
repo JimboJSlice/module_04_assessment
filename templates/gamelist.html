@@ -1,52 +1,72 @@
 {% set title = "My Game List" %} {% extends 'base.html' %} {% block content %}
 
 <section>
-  <h2>My Game List</h2>
+  <h2 class="sr-only">My Game List</h2>
 
-  <ul>
+  <div class="filter-tabs">
+    {% for f in filters %}
+    <a
+      href="{{ url_for('gamelist', status=f) }}"
+      class="{{ 'active' if f == current_status }}"
+      >{{ f }}</a
+    >
+    {% endfor %}
+  </div>
+
+  <ul class="entry-list">
     {% for entry in entries %}
-    <li class="card">
+    <li class="card list-entry">
       {% if entry.game.image_url %}
-    <img
+      <img
         src="{{ entry.game.image_url }}"
         alt="{{ entry.game.title }} cover"
         class="game-image"
-    />
-{% endif %}
+      />
+      {% else %}
+      <div class="game-image placeholder" role="img" aria-label="No cover image"></div>
+      {% endif %}
 
-<strong>{{ entry.game.title }}</strong>
+      <div class="entry-body">
+        <h3>{{ entry.game.title }}</h3>
 
-      <div class="muted">Genre: {{ entry.game.genre }}</div>
+        <div class="entry-info">
+          <dl class="entry-details">
+            <dt>Platforms</dt>
+            <dd>
+              {% for game_platform in entry.game.game_platforms %} {{
+              game_platform.platform.name }}{% if not loop.last %}, {% endif %}
+              {% else %} Not specified {% endfor %}
+            </dd>
+            <dt>Genre</dt>
+            <dd>{{ entry.game.genre }}</dd>
+            <dt>Rating</dt>
+            <dd>{{ entry.rating or 'Not rated' }}</dd>
+            <dt>Status</dt>
+            <dd>{{ entry.status }}</dd>
+          </dl>
 
-      <div class="muted">
-        Platforms: {% for game_platform in entry.game.game_platforms %} {{
-        game_platform.platform.name }}{% if not loop.last %}, {% endif %} {%
-        else %} Not specified {% endfor %}
-      </div>
+          <div class="entry-review">
+            <h4>Review</h4>
+            <p>{{ entry.review or 'No review written yet.' }}</p>
+          </div>
+        </div>
 
-      <div>Status: {{ entry.status }}</div>
+        <div class="row">
+          <a
+            class="button secondary"
+            href="{{ url_for('edit_gamelist', entry_id=entry.id) }}"
+            >Edit</a
+          >
 
-      <div>Rating: {{ entry.rating or 'Not rated' }}</div>
-
-      <h4>Review</h4>
-      <p>{{ entry.review or 'No review written yet.' }}</p>
-
-      <div class="row">
-        <a href="{{ url_for('edit_gamelist', entry_id=entry.id) }}">
-          Edit Entry
-        </a>
-
-        <form
-          action="{{ url_for('delete_gamelist', entry_id=entry.id) }}"
-          method="POST"
-        >
-          <button type="submit" class="danger-link">Remove</button>
-        </form>
+          <form
+            action="{{ url_for('delete_gamelist', entry_id=entry.id) }}"
+            method="POST"
+          >
+            <button type="submit" class="danger-link">Remove</button>
+          </form>
+        </div>
       </div>
     </li>
-
-    {% else %}
-    <li class="muted">Your list is empty. Add some games!</li>
     {% endfor %}
   </ul>
 </section>

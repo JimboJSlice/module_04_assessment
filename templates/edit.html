@@ -1,4 +1,5 @@
 {% set title = "Edit Game" %} {% extends 'base.html' %} {% block content %}
+<section class="form-page">
 <form method="POST" class="card">
   <label for="title">Title</label>
   <input
@@ -68,4 +69,5 @@
 </form>
 
 <a href="{{ url_for('home') }}">← Back to Home</a>
+</section>
 {% endblock %}

@@ -18,7 +18,7 @@ else:
 
 db.init_app(app)  # Connect the SQLAlchemy db object with the Flask app
 
-#I've had issues trying to display the seeded user in Jinja, this is to make it available to Jinja
+#I've had issues trying to display the seeded user in Jinja, this is to make it available
 @app.context_processor
 def inject_demo_user():
     demo_user = User.query.filter_by(email='demo@example.com').first()
@@ -125,9 +125,22 @@ def delete_game(game_id):
 @app.route('/gamelist')
 def gamelist():
 
-    entries = GameList.query.all()
+    # Filter tabs on the page (?status=Playing etc). Anything else shows everything
+    filters = ['All', 'Backlog', 'Playing', 'Completed']
+    current_status = request.args.get('status', 'All')
 
-    return render_template('gamelist.html', entries=entries)
+    query = GameList.query
+    if current_status in filters and current_status != 'All':
+        query = query.filter_by(status=current_status)
+
+    entries = query.all()
+
+    return render_template(
+        'gamelist.html',
+        entries=entries,
+        filters=filters,
+        current_status=current_status,
+    )
 
 
 @app.route('/game/<int:game_id>/add-to-gamelist', methods=['POST'])
