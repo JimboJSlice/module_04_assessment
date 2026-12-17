@@ -6,7 +6,7 @@ def seed_demo_user():
 
     if not demo_user:
         demo_user = User(
-            name='Demo User',
+            name='Yoni',
             email='demo@example.com'
         )
 

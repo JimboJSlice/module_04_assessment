@@ -79,3 +79,16 @@ button {
   text-decoration: underline;
   cursor: pointer;
 }
+
+.flash-message {
+  padding: 12px 18px;
+  margin: 15px 0;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.flash-message.success {
+  background-color: #1e4939;
+  color: #36c98f;
+  border: 1px solid #36c98f;
+}

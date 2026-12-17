@@ -1,12 +1,13 @@
 import os
 
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for, flash
 
 from models import Game, User, GameList, Platform, GamePlatform, db
 
 from seed import seed_demo_user, seed_platforms
 
 app = Flask(__name__)  # Debug mode is on when started with `flask run --debug`
+app.secret_key = 'SECRET'
 
 if app.debug:
     # Locally, fall back to a SQLite file in the instance/ folder
@@ -16,6 +17,12 @@ else:
     app.config['SQLALCHEMY_DATABASE_URI'] = os.environ['DATABASE_URL']
 
 db.init_app(app)  # Connect the SQLAlchemy db object with the Flask app
+
+#I've had issues trying to display the seeded user in Jinja, this is to make it available to Jinja
+@app.context_processor
+def inject_demo_user():
+    demo_user = User.query.filter_by(email='demo@example.com').first()
+    return dict(demo_user=demo_user)
 
 with app.app_context():
     db.create_all()  # Create any missing tables for all the models
@@ -28,12 +35,15 @@ genres = ['Action', 'Adventure', 'RPG', 'Strategy', 'Simulation', 'Sports', 'Rac
 def home():
     games = Game.query.all()
     platforms = Platform.query.all()
+    demo_user = User.query.filter_by(email='demo@example.com').first()
 
     return render_template(
         'index.html',
         games=games,
         platforms=platforms,
         genres=genres,
+    #just to display a demo user for the purposes of this project
+        demo_user=demo_user
     )
 
 @app.route('/game', methods=['POST'])
@@ -122,7 +132,6 @@ def gamelist():
 def add_to_gamelist(game_id):
 
     game = db.get_or_404(Game, game_id)
-
     demo_user = User.query.filter_by(email='demo@example.com').first()
 
     existing_entry = GameList.query.filter_by(
@@ -138,6 +147,8 @@ def add_to_gamelist(game_id):
         ))
 
         db.session.commit()
+
+        flash(f'{game.title} has been added to your Game List!', 'success')
 
     return redirect(url_for('gamelist'))
 
