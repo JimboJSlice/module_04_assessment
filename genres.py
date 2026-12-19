@@ -1,0 +1,1 @@
+genres = ['Action', 'Adventure', 'RPG', 'Strategy', 'Simulation', 'Sports', 'Racing', 'Fighting', 'Puzzle', 'Platformer', 'Shooter', 'Horror', 'Survival', 'Other']
