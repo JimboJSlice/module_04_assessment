@@ -1,4 +1,4 @@
-from models import db, User, Platform, Game, GameList, GamePlatform
+from models import db, User, Platform, Game, GameList
 
 def seed_demo_user():
 
@@ -38,108 +38,66 @@ def seed_platforms():
     db.session.commit()
 
 
-
 def seed_games():
 
     games = [
-        {
-            'title': 'Elden Ring',
-            'year': 2022,
-            'genre': 'RPG',
-            'description': 'An open-world action RPG set in a fantasy world.',
-            'image_url': 'https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg',
-            'platforms': ['PC', 'PlayStation 5', 'Xbox Series X/S']
-        },
-        {
-            'title': 'The Legend of Zelda: Breath of the Wild',
-            'year': 2017,
-            'genre': 'Adventure',
-            'description': 'Explore a vast open world as Link.',
-            'image_url': None,
-            'platforms': ['Nintendo Switch']
-        },
-        {
-            'title': 'Stardew Valley',
-            'year': 2016,
-            'genre': 'Simulation',
-            'description': 'Build a farm and explore the valley.',
-            'image_url': 'https://cdn.cloudflare.steamstatic.com/steam/apps/413150/header.jpg',
-            'platforms': ['PC', 'Nintendo Switch', 'PlayStation 4', 'Xbox One']
-        },
-        {
-            'title': 'Hades',
-            'year': 2020,
-            'genre': 'Action',
-            'description': 'Fight your way out of the Underworld.',
-            'image_url': 'https://cdn.cloudflare.steamstatic.com/steam/apps/1145360/header.jpg',
-            'platforms': ['PC', 'Nintendo Switch', 'PlayStation 5', 'Xbox Series X/S']
-        },
-        {
-            'title': 'Baldur’s Gate 3',
-            'year': 2023,
-            'genre': 'RPG',
-            'description': 'An epic fantasy RPG.',
-            'image_url': 'https://cdn.cloudflare.steamstatic.com/steam/apps/1086940/header.jpg',
-            'platforms': ['PC', 'PlayStation 5', 'Xbox Series X/S']
-        },
-        {
-            'title': 'Mario Kart 8 Deluxe',
-            'year': 2017,
-            'genre': 'Racing',
-            'description': 'Race against friends and rivals.',
-            'image_url': None,
-            'platforms': ['Nintendo Switch']
-        },
-        {
-            'title': 'Minecraft',
-            'year': 2011,
-            'genre': 'Survival',
-            'description': 'Explore, build and survive.',
-            'image_url': None,
-            'platforms': ['PC', 'PlayStation 5', 'PlayStation 4', 'Xbox Series X/S', 'Xbox One', 'Nintendo Switch']
-        },
-        {
-            'title': 'Hollow Knight',
-            'year': 2017,
-            'genre': 'Platformer',
-            'description': 'Explore a mysterious underground kingdom.',
-            'image_url': 'https://cdn.cloudflare.steamstatic.com/steam/apps/367520/header.jpg',
-            'platforms': ['PC', 'Nintendo Switch', 'PlayStation 4', 'Xbox One']
-        }
-    ]
-
-    for game_data in games:
-
-        platform_names = game_data.pop('platforms')
-
-        game = Game.query.filter_by(
-            title=game_data['title']
-        ).first()
-
-        if not game:
-            game = Game(**game_data)
-            db.session.add(game)
-            db.session.flush()
-        else:
-            game.image_url = game_data['image_url']
-
-        for platform_name in platform_names:
-
-            platform = Platform.query.filter_by(
-                name=platform_name
-            ).first()
-
-            if platform:
-                existing_link = GamePlatform.query.filter_by(
-                    game_id=game.id,
-                    platform_id=platform.id
-                ).first()
-
-                if not existing_link:
-                    db.session.add(GamePlatform(
-                        game_id=game.id,
-                        platform_id=platform.id
-                    ))
+            {
+                'title': 'Elden Ring',
+                'year': 2022,
+                'genre': 'RPG',
+                'description': 'An open-world action RPG set in a fantasy world.',
+                'image_url': 'https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/library_600x900.jpg'
+            },
+            {
+                'title': 'The Legend of Zelda: Breath of the Wild',
+                'year': 2017,
+                'genre': 'Adventure',
+                'description': 'Explore a vast open world as Link in this Zelda adventure.',
+                'image_url': None
+            },
+            {
+                'title': 'Stardew Valley',
+                'year': 2016,
+                'genre': 'Simulation',
+                'description': 'Build a farm, meet the locals and explore the valley.',
+                'image_url': 'https://cdn.cloudflare.steamstatic.com/steam/apps/413150/library_600x900.jpg'
+            },
+            {
+                'title': 'Hades',
+                'year': 2020,
+                'genre': 'Action',
+                'description': 'Fight your way out of the Underworld in this action roguelike.',
+                'image_url': 'https://cdn.cloudflare.steamstatic.com/steam/apps/1145360/library_600x900.jpg'
+            },
+            {
+                'title': 'Baldur’s Gate 3',
+                'year': 2023,
+                'genre': 'RPG',
+                'description': 'An epic fantasy RPG with choices that shape your adventure.',
+                'image_url': 'https://cdn.cloudflare.steamstatic.com/steam/apps/1086940/library_600x900.jpg'
+            },
+            {
+                'title': 'Mario Kart 8 Deluxe',
+                'year': 2017,
+                'genre': 'Racing',
+                'description': 'Race against friends and rivals in this classic kart racer.',
+                'image_url': None
+            },
+            {
+                'title': 'Minecraft',
+                'year': 2011,
+                'genre': 'Survival',
+                'description': 'Explore, build and survive in a block-based world.',
+                'image_url': None
+            },
+            {
+                'title': 'Hollow Knight',
+                'year': 2017,
+                'genre': 'Platformer',
+                'description': 'Explore a mysterious underground kingdom in this challenging adventure.',
+                'image_url': 'https://cdn.cloudflare.steamstatic.com/steam/apps/367520/library_600x900.jpg'
+            }
+        ]
 
     db.session.commit()
 

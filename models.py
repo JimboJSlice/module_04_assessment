@@ -11,7 +11,8 @@ class Game(db.Model):
     genre = db.mapped_column(db.String(200), nullable=False)
     image_url = db.mapped_column(db.String(500))
 
-    gamelist_entry = db.relationship('GameList',back_populates='game')
+    # Added cascade deleting as I discovered delete a game already in a list was blocked
+    gamelist_entry = db.relationship('GameList',back_populates='game', cascade='all, delete-orphan')
     game_platforms = db.relationship('GamePlatform', back_populates='game', cascade='all, delete-orphan')
 
     def __repr__(self):
@@ -40,7 +41,8 @@ class GameList(db.Model):
 
     user_id = db.mapped_column(db.Integer, db.ForeignKey('users.id'), nullable=False)
     game_id = db.mapped_column(db.Integer, db.ForeignKey('games.id'), nullable=False)
-
+    
+    # New entries start as 'Backlog' unless a status is given
     status = db.mapped_column(db.String(50), default='Backlog')
 
     rating = db.mapped_column(db.Integer)

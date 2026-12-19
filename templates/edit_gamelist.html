@@ -16,8 +16,6 @@
             <option value="Backlog" {% if entry.status == 'Backlog' %}selected{% endif %}>Backlog</option>
             <option value="Playing" {% if entry.status == 'Playing' %}selected{% endif %}>Playing</option>
             <option value="Completed" {% if entry.status == 'Completed' %}selected{% endif %}>Completed</option>
-            <option value="On Hold" {% if entry.status == 'On Hold' %}selected{% endif %}>On Hold</option>
-            <option value="Dropped" {% if entry.status == 'Dropped' %}selected{% endif %}>Dropped</option>
         </select>
 
         <label for="rating">Rating (1–10)</label>

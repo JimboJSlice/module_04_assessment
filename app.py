@@ -98,6 +98,7 @@ def edit_game(game_id):
     game.year = int(request.form['year'])
     game.image_url = request.form.get('image_url') or None
 
+    # remove all the old links, then re-add the ticked ones. 
     game.game_platforms.clear()
 
     platform_ids = request.form.getlist('platform_ids')
@@ -129,6 +130,7 @@ def gamelist():
     filters = ['All', 'Backlog', 'Playing', 'Completed']
     current_status = request.args.get('status', 'All')
 
+    # Only filter if the value is a known tab. Anything else shows everything + user input never goes into the query unchecked.
     query = GameList.query
     if current_status in filters and current_status != 'All':
         query = query.filter_by(status=current_status)
@@ -149,6 +151,7 @@ def add_to_gamelist(game_id):
     game = db.get_or_404(Game, game_id)
     demo_user = User.query.filter_by(email='demo@example.com').first()
 
+    # Duplicate check: pressing the button twice will not create two entries
     existing_entry = GameList.query.filter_by(
         game_id=game.id,
         user_id=demo_user.id
@@ -177,6 +180,7 @@ def edit_gamelist(entry_id):
 
     entry.status = request.form['status']
 
+    # An empty number field arrives as '' and int('') would raise an error, so store NULL instead
     rating = request.form['rating']
     entry.rating = int(rating) if rating else None
 
